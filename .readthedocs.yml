@@ -4,6 +4,8 @@
 #
 # Also modified from the Build customisation page found in the docs at
 # https://docs.readthedocs.com/platform/stable/build-customization.html
+#
+# Updated APT packages from https://askubuntu.com/a/1520333
 
 version: 2
 
