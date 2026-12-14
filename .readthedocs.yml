@@ -13,7 +13,8 @@ build:
   tools:
     python: "3.12"
   apt_packages:
-    - libgl1-mesa-glx
+    - libgl1
+    - libglx-mesa0
     - xvfb
   jobs:
     post_install:
