@@ -2,6 +2,53 @@
 
 <!-- version list -->
 
+## v2.0.0 (2026-12-14)
+
+### Bug Fixes
+
+- **build**: Bump minimum python version, update dependencies.
+  ([`e7ca70c`](https://github.com/bzrudski/vectorose/commit/e7ca70c780da81887c2ce365facf2e7a128849a4))
+
+### Build System
+
+- **ci/cd**: Update CI/CD workflows with new versions.
+  ([`e22be5e`](https://github.com/bzrudski/vectorose/commit/e22be5e41c350ea50a10e4f3e9e6449361fd2d3f))
+
+- **deps**: Bump GitPython from 3.1.57 to 3.1.62.
+  ([`92066df`](https://github.com/bzrudski/vectorose/commit/92066df4ac39a2f17ccd9fdca5598581ebae2ef5))
+
+- **deps**: Bump msgpack
+  ([`68fb176`](https://github.com/bzrudski/vectorose/commit/68fb17611253b18f55779485488bded41205f2de))
+
+- **deps**: Bump the pip group across 1 directory with 10 updates
+  ([`f569487`](https://github.com/bzrudski/vectorose/commit/f569487d607aeaac1d8f5dfda766f26d0ce19518))
+
+- **deps**: Bump the pip group across 1 directory with 2 updates
+  ([`f6179d1`](https://github.com/bzrudski/vectorose/commit/f6179d1020c6ea7caf6197510e8d3f97bfff51fa))
+
+- **deps**: Bump the pip group across 1 directory with 2 updates
+  ([`57ce8d8`](https://github.com/bzrudski/vectorose/commit/57ce8d811d36c082dc4539505d2bc75c0b8031f4))
+
+- **deps**: Bump tornado
+  ([`055c03b`](https://github.com/bzrudski/vectorose/commit/055c03bdf56d44aa4a86da7bd1c0c01b2589624c))
+
+- **deps**: Bump tornado in the pip group across 1 directory
+  ([`65dbb79`](https://github.com/bzrudski/vectorose/commit/65dbb798395dc84ddddabc167a9fa400990ee8cc))
+
+- **deps-dev**: Bump notebook
+  ([`dc8cbad`](https://github.com/bzrudski/vectorose/commit/dc8cbad1a6f3308af33a024aebb1a22be7ec17cf))
+
+- **python**: Dummy reversion to 3.10.
+  ([`b4de3a5`](https://github.com/bzrudski/vectorose/commit/b4de3a5343bbf719950469bb6f415faefcfda6ce))
+
+- **python**: Reversion to 3.12.
+  ([`22737c4`](https://github.com/bzrudski/vectorose/commit/22737c465787ceac4cdc01c499ed078893b5c133))
+
+### Breaking Changes
+
+- **python**: Increase minimum Python version from 3.10 to 3.12.
+
+
 ## v1.6.1 (2026-09-01)
 
 ### Bug Fixes
