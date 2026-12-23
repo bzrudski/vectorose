@@ -12,7 +12,10 @@ vector fields and vector rose histogram data.
 
 import enum
 import os
+from pathlib import Path
 from typing import Any, Dict, Optional, Sequence, Type, Union
+
+PathLike = Union[str, os.PathLike]
 
 import matplotlib.animation
 import numpy as np
@@ -117,7 +120,7 @@ class VideoFileType(enum.Enum):
 
 
 def __infer_filetype_from_filename(
-    filename: str, file_type_enum: Type[enum.Enum]
+    filename: PathLike, file_type_enum: Type[enum.Enum]
 ) -> Optional[enum.Enum]:
     """Infer a file type from a filename.
 
@@ -148,10 +151,7 @@ def __infer_filetype_from_filename(
     """
 
     # Separate out the file extension
-    basename, extension = os.path.splitext(filename)
-
-    # Remove the dot from the extension.
-    cleaned_extension = extension.lstrip(".")
+    cleaned_extension = Path(filename).suffix.lstrip(".")
 
     try:
         # Try to get the file type based on the extension.
@@ -164,7 +164,7 @@ def __infer_filetype_from_filename(
 
 
 def __infer_vector_filetype_from_filename(
-    filename: str,
+    filename: PathLike,
 ) -> Optional[VectorFileType]:
     """Infer a vector field file type from a filename.
 
@@ -193,7 +193,7 @@ def __infer_vector_filetype_from_filename(
 
 
 def __infer_video_filetype_from_filename(
-    filename: str,
+    filename: PathLike,
 ) -> Optional[VideoFileType]:
     """Infer a video file type from a filename.
 
@@ -222,7 +222,7 @@ def __infer_video_filetype_from_filename(
 
 
 def import_vector_field(
-    filepath: str,
+    filepath: PathLike,
     default_file_type: VectorFileType = VectorFileType.NPY,
     contains_headers: bool = False,
     sheet: Optional[Union[str, int]] = None,
@@ -350,7 +350,7 @@ def import_vector_field(
 
 def export_mpl_animation(
     animation: matplotlib.animation.Animation,
-    filename: str,
+    filename: PathLike,
     file_type: VideoFileType = VideoFileType.MP4,
     dpi: Optional[int] = 150,
     fps: Optional[int] = None,
@@ -388,10 +388,11 @@ def export_mpl_animation(
     # Infer the file type from the filename
     inferred_type = __infer_video_filetype_from_filename(filename)
 
+    filename_str = os.fspath(filename)
     if inferred_type is None:
-        filename = f"{filename}.{file_type.value}"
+        filename_str = f"{filename_str}.{file_type.value}"
 
     if fps == 0:
         fps = None
 
-    animation.save(filename=filename, fps=fps, dpi=dpi, **export_kwargs)
+    animation.save(filename=filename_str, fps=fps, dpi=dpi, **export_kwargs)

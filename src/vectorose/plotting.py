@@ -1177,7 +1177,7 @@ class SpherePlotter:
 
     def open_movie_file(
         self,
-        filename: str,
+        filename: Union[str, os.PathLike],
         quality: int = 5,
         fps: int = 24,
     ):
@@ -1210,10 +1210,11 @@ class SpherePlotter:
             Close and finalise the current movie.
         """
 
-        if filename.endswith(".gif"):
-            self._plotter.open_gif(filename, 0, fps)
+        filename_str = os.fspath(filename)
+        if filename_str.endswith(".gif"):
+            self._plotter.open_gif(filename_str, 0, fps)
         else:
-            self._plotter.open_movie(filename, fps, quality)
+            self._plotter.open_movie(filename_str, fps, quality)
 
         self._has_movie_open = True
 
@@ -1244,7 +1245,7 @@ class SpherePlotter:
 
     def produce_rotating_video(
         self,
-        filename: str,
+        filename: Union[str, os.PathLike],
         quality: int = 5,
         fps: int = 24,
         zoom_factor: float = 1.0,
@@ -1464,7 +1465,7 @@ class SpherePlotter:
 
     def export_screenshot(
         self,
-        filename: str,
+        filename: Union[str, os.PathLike],
         transparent_background: bool = True,
         window_size: Optional[tuple[int, int]] = None,
         scale: Optional[int] = None,
@@ -1522,7 +1523,7 @@ class SpherePlotter:
 
     def export_graphic(
         self,
-        filename: str,
+        filename: Union[str, os.PathLike],
         title: str,
         raster: bool = True,
         painter: bool = True,
